@@ -1,0 +1,35 @@
+MODELO CASAMENTO ESSENCIAL — MARINA & EDUARDO
+
+Arquivos:
+- index.html
+- convite.png
+- musica.mp3
+
+Imagem usada: 941 x 1672px
+
+Como usar:
+1. Crie um repositório no GitHub.
+2. Envie estes arquivos soltos dentro do repositório.
+3. Ative Pages em Settings > Pages.
+4. Source: Deploy from a branch.
+5. Branch: main / root.
+6. Salve e aguarde o link ficar ativo.
+
+Observação:
+- Neste modelo a tela inicial mostra apenas o botão para abrir o convite.
+- Não aparece o texto sobre a música.
+
+Para trocar os botões:
+Abra o index.html e procure por:
+TROQUE OS LINKS ABAIXO PELOS LINKS REAIS DOS NOIVOS
+
+Troque:
+- link do WhatsApp de confirmação
+- link do Google Maps
+- link da lista de presentes
+
+Para trocar a arte:
+Substitua convite.png por outra imagem com o mesmo nome.
+
+Para trocar a música:
+Substitua musica.mp3 por outro arquivo com o mesmo nome.

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Convite Marina & Eduardo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #efe4cf;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .convite {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      position: relative;
+      background: #efe4cf;
+    }
+
+    .arte {
+      position: relative;
+      width: 100%;
+    }
+
+    .arte img {
+      width: 100%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .botoes {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 76.3%;
+      width: 74%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    .botao {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #fff8ef;
+      background: rgba(16, 27, 65, 0.95);
+      border: 1px solid rgba(255, 245, 230, 0.55);
+      box-shadow: 0 4px 12px rgba(16, 27, 65, 0.24);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .botao.secundario {
+      background: rgba(175, 141, 90, 0.96);
+      color: #fffaf3;
+    }
+
+    .botao.terciario {
+      background: rgba(232, 223, 208, 0.97);
+      color: #5c4a2a;
+    }
+
+    .tela-abertura {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background:
+        linear-gradient(rgba(6, 12, 28, 0.46), rgba(6, 12, 28, 0.46)),
+        url("convite.png") center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .tela-abertura.oculta {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .abrir {
+      appearance: none;
+      border: 1px solid rgba(255, 247, 236, 0.55);
+      border-radius: 999px;
+      padding: 16px 26px;
+      min-width: min(82vw, 310px);
+      background: rgba(16, 27, 65, 0.92);
+      color: #fff8ef;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 27, 65, 0.30);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    @media (max-width: 390px) {
+      .botoes {
+        width: 77%;
+        top: 76.7%;
+        gap: 8px;
+      }
+
+      .botao {
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+
+      .abrir {
+        font-size: 15px;
+        padding: 14px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+
+  <div class="tela-abertura" id="telaAbertura">
+    <button class="abrir" id="abrirConvite">Clique para abrir o convite</button>
+  </div>
+
+  <main class="convite">
+    <div class="arte">
+      <img src="convite.png" alt="Convite de casamento Marina e Eduardo">
+
+      <div class="botoes">
+        <!-- TROQUE OS LINKS ABAIXO PELOS LINKS REAIS DOS NOIVOS -->
+        <a class="botao" href="https://wa.me/5555984255287?text=Confirmo%20presen%C3%A7a%20no%20casamento%20de%20Marina%20e%20Eduardo" target="_blank" rel="noopener">
+          Confirmar presença
+        </a>
+
+        <a class="botao secundario" href="https://maps.google.com/?q=Av.%20das%20Ac%C3%A1cias%20250" target="_blank" rel="noopener">
+          Ver localização
+        </a>
+
+        <a class="botao terciario" href="https://www.google.com/search?q=lista+de+presentes" target="_blank" rel="noopener">
+          Lista de presentes
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const telaAbertura = document.getElementById("telaAbertura");
+    const abrirConvite = document.getElementById("abrirConvite");
+    const musica = document.getElementById("musica");
+
+    abrirConvite.addEventListener("click", async () => {
+      try {
+        musica.volume = 0.65;
+        await musica.play();
+      } catch (erro) {
+        console.log("O navegador bloqueou o áudio:", erro);
+      }
+      telaAbertura.classList.add("oculta");
+    });
+  </script>
+</body>
+</html>
